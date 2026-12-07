@@ -1,0 +1,7 @@
+{
+  "name": "auditory-chess-timer",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

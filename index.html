@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessible Chess Timer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="timer-app">
+    <h1>Chess Timer</h1>
+
+    <section class="clock-grid" aria-label="Player clocks">
+      <article class="player-clock" id="white-clock" aria-labelledby="white-name">
+        <h2 id="white-name">White</h2>
+        <p class="active-marker" id="white-active" hidden>Active</p>
+        <time class="time" id="white-time" role="timer" aria-label="White: 30 minutes" datetime="PT30M">30:00</time>
+      </article>
+
+      <article class="player-clock" id="black-clock" aria-labelledby="black-name">
+        <h2 id="black-name">Black</h2>
+        <p class="active-marker" id="black-active" hidden>Active</p>
+        <time class="time" id="black-time" role="timer" aria-label="Black: 30 minutes" datetime="PT30M">30:00</time>
+      </article>
+    </section>
+
+    <p class="status" id="status" role="status" aria-live="polite" aria-atomic="true">
+      Press Start Game
+    </p>
+
+    <div class="controls" aria-label="Game controls">
+      <button type="button" id="start-button">Start Game</button>
+      <button type="button" id="switch-button" disabled>Switch</button>
+      <button type="button" id="restart-button">Restart</button>
+      <button type="button" id="sound-button" aria-pressed="true">Volume: On</button>
+    </div>
+
+    <p class="instructions">
+      Press <kbd>Space</kbd> anywhere, including with a button focused, to switch clocks during the game.
+    </p>
+    <p class="audio-status" id="audio-status">
+      Checking for earphones...
+    </p>
+    <p class="audio-error" id="audio-error" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
